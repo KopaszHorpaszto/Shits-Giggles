@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The S&G desktop client for Tank Invasion."
+    />
+    <title>S&amp;G</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="titlebar">
+        <div class="titlebar-brand">
+          <div class="brand-mark" aria-hidden="true">S&amp;G</div>
+          <span class="brand-name">S&amp;G</span>
+        </div>
+
+        <nav class="menu-bar" aria-label="Application menu">
+          <div class="menu-wrap">
+            <button
+              class="menu-button"
+              id="file-menu-button"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="file-menu"
+            >
+              File
+            </button>
+            <div class="dropdown-menu" id="file-menu" role="menu" hidden>
+              <button class="menu-item" type="button" role="menuitem" data-action="compress">Compress</button>
+              <button class="menu-item" type="button" role="menuitem" data-action="open">Open</button>
+              <button class="menu-item" id="reload-game-menu-item" type="button" role="menuitem" data-action="reload" disabled>Reload</button>
+              <button class="menu-item" type="button" role="menuitem" data-action="settings">Settings</button>
+              <button class="menu-item" type="button" role="menuitem" data-action="close-game" hidden>Back to library</button>
+              <div class="menu-divider" role="separator"></div>
+              <button class="menu-item" type="button" role="menuitem" data-action="exit">Exit</button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button
+              class="menu-button"
+              id="view-menu-button"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="view-menu"
+            >
+              View
+            </button>
+            <div class="dropdown-menu" id="view-menu" role="menu" hidden>
+              <div class="submenu-wrap">
+                <button class="menu-item submenu-trigger" type="button" role="menuitem" aria-haspopup="true">
+                  Scaling <span aria-hidden="true">›</span>
+                </button>
+                <div class="submenu-menu" role="menu" aria-label="Scaling">
+                  <button class="menu-item" type="button" role="menuitem" data-action="scale">25%</button>
+                  <button class="menu-item" type="button" role="menuitem" data-action="scale">50%</button>
+                  <button class="menu-item" type="button" role="menuitem" data-action="scale">75%</button>
+                  <button class="menu-item" type="button" role="menuitem" data-action="scale">default</button>
+                </div>
+              </div>
+              <button class="menu-item" type="button" role="menuitem" data-action="fullscreen">Fullscreen (F11)</button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="window-controls" aria-label="Window controls">
+          <button class="window-control" id="minimize-button" type="button" aria-label="Minimize">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2 9h8" />
+            </svg>
+          </button>
+          <button class="window-control" id="maximize-button" type="button" aria-label="Maximize">
+            <svg class="maximize-icon" viewBox="0 0 12 12" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="7" height="7" />
+            </svg>
+            <svg class="restore-icon" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M4 2.5h5.5V8M2.5 4H8v5.5H2.5z" />
+            </svg>
+          </button>
+          <button class="window-control close-control" id="close-button" type="button" aria-label="Close">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="m3 3 6 6M9 3 3 9" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <button class="welcome-card" id="open-game-button" type="button">
+          Choose a .sg file or drag and drop a game bundle
+        </button>
+        <iframe
+          class="game-frame"
+          id="game-frame"
+          title="Game"
+          tabindex="0"
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          allow="autoplay; fullscreen"
+          referrerpolicy="no-referrer"
+          hidden
+        ></iframe>
+        <button class="fullscreen-exit" id="fullscreen-exit" type="button" hidden>
+          Exit fullscreen
+        </button>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

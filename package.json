@@ -1,0 +1,40 @@
+{
+  "name": "shits-and-giggles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A desktop client for Tank Invasion",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.kopaszhorpaszto.shitsandgiggles",
+    "productName": "Shits and Giggles",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "yauzl": "^2.10.0"
+  }
+}

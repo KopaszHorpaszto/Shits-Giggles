@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compressing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="compress-app">
+      <header class="compress-titlebar">
+        <span class="compress-title">Compressing</span>
+        <button class="window-control close-control" id="compress-close" type="button" aria-label="Exit">
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m3 3 6 6M9 3 3 9" />
+          </svg>
+        </button>
+      </header>
+      <main class="compress-content">
+        <div class="compress-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M7 6.5h18v19H7zM11 6.5v5h10v-5M11 25.5v-8h10v8M13 21h6" />
+          </svg>
+        </div>
+        <p class="compress-instructions">
+          Upload a folder to compress it into a .sg file.
+        </p>
+        <p class="compress-detail">
+          The bundle keeps Properties.json and the game's original file structure.
+        </p>
+        <button class="compress-button" id="upload-folder" type="button">Upload folder</button>
+        <p class="compress-status" id="compress-status" role="status" aria-live="polite">
+          Choose a game folder to get started.
+        </p>
+      </main>
+    </div>
+    <script src="compress-renderer.js"></script>
+  </body>
+</html>
